@@ -27,11 +27,6 @@ A classic 2D side-scrolling platformer built from scratch in **16-bit real-mode 
    c:
    cd mario\mario
    ```
-2. *(Optional — to recompile after editing `.asm` files)* Assemble the source files into `mario.com` using the build script or NASM:
-   ```bat
-   build.bat
-   ```
-   *(Manual NASM command: `nasm -f bin src\mario.asm -o mario.com`)*
 3. Run the game executable:
    ```bat
    mario.com
@@ -39,16 +34,6 @@ A classic 2D side-scrolling platformer built from scratch in **16-bit real-mode 
 
 ---
 
-## 3. Controls
-
-| Key | Action |
-| :--- | :--- |
-| **Left / Right Arrow** | Accelerate and move Mario left or right |
-| **Left Shift** | Hold while moving to sprint (increases max horizontal speed from `1.5` to `2.5` px/frame) |
-| **Spacebar** | Variable-height jump (tap for a short hop, hold for a full jump) |
-| **P** | Toggle Pause / Resume during active gameplay |
-| **Enter** | Start game from Title screen, or start a New Game from Win / Game Over banners |
-| **Esc** | Cleanly restore original BIOS `INT 08h`/`09h` vectors, silence PC speaker, restore text mode (`03h`), and exit to DOS |
 
 ---
 
