@@ -44,21 +44,7 @@ A classic 2D side-scrolling platformer built from scratch in **16-bit real-mode 
 - **Double-Buffered Page Flipping:** All primitives (`PutPixel`, `FillRect`, `DrawSprite16`, `DrawTile`) write to `[fb_seg]`. Once a frame completes, the engine synchronizes with the VGA vertical retrace port (`03DAh`) and copies `[fb_seg]` to `0A000h` using `rep movsw` (`FlipBackBuffer` copies rows `16..191` for gameplay, while `FlipFullBuffer` copies all `320 × 200` pixels when the top HUD or a state banner updates).
 - **Level Map Memory:** The immutable `60 × 12` level blueprint (`map_original`, 720 bytes) is copied into a mutable runtime array (`map_working`, 720 bytes) on every level start/reset so broken bricks and collected coins restore cleanly.
 
----
 
-## 5. Game States & Debug Keys
-
-### Game States (`[game_state]`)
-- **`STATE_TITLE (0)`:** Displays the level preview with `"SUPER MARIO DOS / PRESS ENTER TO START"` centered on screen; waits for `Enter`.
-- **`STATE_PLAYING (1)`:** Active gameplay loop running 30 FPS physics, enemy AI, AABB collision checks, camera scrolling, HUD countdown, and non-blocking audio.
-- **`STATE_PAUSED (2)`:** Edge-triggered via the `P` key; halts physics, freezes the 300-second timer, silences PC speaker output, and renders `"PAUSED - PRESS P TO RESUME"` until `P` is pressed again.
-- **`STATE_WIN (5)`:** Triggered when Mario touches the flagpole (`TILE_FLAG` at column 55); awards `+2,000` flagpole points plus `time_left × 50` time bonus, plays the victory fanfare, and displays `"YOU WIN! / ENTER: NEW GAME  ESC: EXIT"`.
-- **`STATE_GAMEOVER (7)`:** Triggered when Mario loses all 3 lives (via enemy side-hit as Small Mario, falling below `PIT_Y = 192`, or timer expiration); displays `"GAME OVER / ENTER: NEW GAME  ESC: EXIT"`.
-
-### Debug Keys
-- **None:** No cheat or debug hotkeys are active in the release build; all gameplay rules, collisions, power-ups, and level transitions run under normal engine constraints.
-
----
 
 ## 6. Deviations, Bonus Features & Known Limitations
 
